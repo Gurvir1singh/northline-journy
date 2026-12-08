@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -36,16 +37,14 @@ export function Navbar() {
     >
       <div className="max-w-[1380px] mx-auto px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-6 text-[#121C16]">
         <Link href="/" className="flex items-center gap-3">
-          <svg
-            viewBox="0 0 36 36"
-            className="w-7 h-7 shrink-0"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <rect x="1.5" y="1.5" width="33" height="33" rx="4" stroke="#121C16" strokeWidth="1.4" />
-            <path d="M11 26V10L25 26V10" stroke="#5C7A52" strokeWidth="2" strokeLinecap="square" />
-          </svg>
+          <Image
+            src="/images/northline-logo.png"
+            alt="Northline Joinery icon"
+            width={34}
+            height={34}
+            priority
+            className="w-8 h-8 object-contain mix-blend-multiply shrink-0"
+          />
           <span className="text-[19px] font-semibold tracking-[-0.02em]">
             Northline Joinery
           </span>
