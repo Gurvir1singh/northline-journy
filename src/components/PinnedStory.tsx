@@ -10,27 +10,21 @@ gsap.registerPlugin(ScrollTrigger);
 const CHAPTERS = [
   {
     index: "01",
-    label: "Climate Conditioning",
-    headline: "Kiln-acclimatized to Alberta’s 20% winter air.",
-    detail: "Every solid hardwood lift rests in our climate-controlled Southeast Calgary shop until moisture stabilizes at 6–7%.",
+    headline: "Real wood ready for dry Calgary winters.",
     image: "/images/workshop-tools.jpg",
-    alt: "Traditional woodworking hand plane, square, and kiln-dried timber",
+    alt: "Woodworking hand tools and lumber in Calgary",
   },
   {
     index: "02",
-    label: "Flitch Matching",
-    headline: "Continuous grain sequenced across every seam.",
-    detail: "Drawers and tall doors are cut in sequential order from the same timber flitch so the grain flows uninterrupted.",
+    headline: "Clean wood grain that matches from door to door.",
     image: "/images/kitchen-7214158.jpg",
-    alt: "Book-matched walnut architectural wall paneling and sleek kitchen cabinetry",
+    alt: "Smooth kitchen cabinets and walnut wall panels",
   },
   {
     index: "03",
-    label: "Site Scribed",
-    headline: "Fitted by our own makers within 0.5 millimetres.",
-    detail: "Zero third-party installers. The cabinetmakers who built your millwork scribe every filler cleanly to your walls.",
+    headline: "Built in our shop and fitted tight to your walls.",
     image: "/images/kitchen-oak-3.jpg",
-    alt: "Minimalist custom Calgary kitchen with precision shadow-gap cabinetry",
+    alt: "Custom minimalist kitchen cabinets",
   },
 ];
 
@@ -103,37 +97,35 @@ export function PinnedStory() {
     <section
       ref={containerRef}
       id="studio"
-      className="relative h-[100svh] w-full bg-[#141311] text-[#FAF8F4] overflow-hidden"
-      aria-label="Craft Storytelling Sequence"
+      className="relative h-[100svh] w-full bg-[#121C16] text-white overflow-hidden"
+      aria-label="How we build"
     >
       <div className="max-w-[1380px] mx-auto px-6 md:px-10 h-full py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        {/* Clean Left Narrative Column — Always 100% Legible */}
+        {/* Clean Left Story Column — No Chapter Clutter */}
         <div className="lg:col-span-5 flex items-stretch gap-6 md:gap-8">
-          <div className="relative w-[1px] bg-white/15 shrink-0 my-2">
+          <div className="relative w-[2px] bg-white/15 shrink-0 my-2">
             <div
               ref={progressBarRef}
               style={{ transform: "scaleY(0.1)" }}
-              className="w-full h-full bg-[#D4AD7D] origin-top"
+              className="w-full h-full bg-[#B8CCA9] origin-top"
             />
           </div>
 
           <div className="flex flex-col justify-between py-2">
-            <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#D4AD7D]">
-              Chapter {current.index} / 03 — {current.label}
+            <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#B8CCA9]">
+              Why It Lasts
             </span>
 
-            <div className="mt-6">
-              <h2 className="font-serif text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#FAF8F4]">
-                {current.headline}
-              </h2>
-            </div>
+            <h2 className="mt-6 text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
+              {current.headline}
+            </h2>
 
-            <div className="mt-10 flex items-center gap-6 font-mono text-[11px] tracking-[0.16em]">
+            <div className="mt-10 flex items-center gap-6 text-sm font-semibold">
               {CHAPTERS.map((ch, idx) => (
                 <span
                   key={ch.index}
                   className={`transition-colors duration-300 ${
-                    idx === activeIndex ? "text-[#FAF8F4]" : "text-[#6B655D]"
+                    idx === activeIndex ? "text-[#B8CCA9]" : "text-[#546358]"
                   }`}
                 >
                   {ch.index}
@@ -144,7 +136,7 @@ export function PinnedStory() {
         </div>
 
         {/* Right Wiping Image Stage */}
-        <div className="lg:col-span-7 relative h-[46vh] lg:h-[70vh] w-full overflow-hidden border border-white/10">
+        <div className="lg:col-span-7 relative h-[46vh] lg:h-[70vh] w-full overflow-hidden rounded-sm border border-white/10">
           {CHAPTERS.map((ch, idx) => (
             <div
               key={ch.index}
@@ -160,7 +152,6 @@ export function PinnedStory() {
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/40 via-transparent to-transparent" />
             </div>
           ))}
         </div>

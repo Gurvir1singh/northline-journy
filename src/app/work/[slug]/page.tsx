@@ -21,33 +21,33 @@ export default async function CommissionCaseStudyPage({
   const nextCommission = COMMISSIONS[(idx + 1) % COMMISSIONS.length];
 
   return (
-    <article className="pt-28 pb-20 md:pt-36 md:pb-28">
+    <article className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#F3F6F0]">
       <div className="max-w-[1380px] mx-auto px-6 md:px-10">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#6B655D] hover:text-[#141311] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#425247] hover:text-[#121C16] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to Selected Work
+          Back to Our Work
         </Link>
 
-        <div className="mt-10 pb-12 hairline-b grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="mt-8 pb-10 hairline-b grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
-            <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E653E]">
-              Dossier {commission.index} · {commission.neighborhood} · {commission.year}
+            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5C7A52]">
+              {commission.neighborhood}
             </span>
-            <h1 className="mt-4 font-serif text-4xl md:text-6xl font-medium tracking-[-0.02em] leading-[1.03] text-[#141311]">
+            <h1 className="mt-3 text-4xl md:text-6xl font-semibold tracking-[-0.025em] leading-[1.03] text-[#121C16]">
               {commission.title}
             </h1>
           </div>
           <div className="lg:col-span-4">
-            <p className="text-[15px] leading-relaxed text-[#534E47]">
+            <p className="text-[15px] leading-relaxed text-[#425247]">
               {commission.summary}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 aspect-[16/10] w-full overflow-hidden hairline-all bg-[#EFEAE0] group">
+        <div className="mt-10 aspect-[16/10] w-full overflow-hidden rounded-sm hairline-all bg-[#E6EDE0] group">
           <ElevationPlate
             plate={commission.plate}
             image={commission.image}
@@ -56,23 +56,23 @@ export default async function CommissionCaseStudyPage({
           />
         </div>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 pb-20 hairline-b">
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 hairline-b">
           <div className="lg:col-span-6">
-            <h2 className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E653E] mb-4">
-              Architectural Brief &amp; Execution
+            <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5C7A52] mb-4">
+              How We Built It
             </h2>
-            <p className="text-[16px] leading-[1.75] text-[#433F39]">
+            <p className="text-base leading-[1.75] text-[#121C16]">
               {commission.narrative}
             </p>
 
-            <div className="mt-10">
-              <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6B655D] mb-4">
-                Millwork Deliverables
+            <div className="mt-9">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#425247] mb-4">
+                Included In This Project
               </h3>
               <ul className="space-y-3">
                 {commission.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[#141311]">
-                    <span className="font-mono text-[#8E653E]">—</span>
+                  <li key={item} className="flex items-start gap-3 text-sm text-[#121C16]">
+                    <span className="text-[#5C7A52] font-bold">—</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -81,54 +81,46 @@ export default async function CommissionCaseStudyPage({
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="bg-[#FAF8F4] hairline-all p-8 space-y-6">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E653E] pb-4 hairline-b">
-                Technical Specification
+            <div className="bg-white rounded-sm hairline-all p-8 space-y-6">
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5C7A52] pb-4 hairline-b">
+                Project Details
               </div>
               <div>
-                <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D]">
-                  Timber &amp; Surface
-                </div>
-                <div className="mt-1 text-sm font-medium">{commission.timber}</div>
+                <div className="text-xs font-semibold text-[#425247]">Wood &amp; Finish</div>
+                <div className="mt-1 text-sm font-semibold text-[#121C16]">{commission.timber}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D]">
-                  Joinery Profile
-                </div>
-                <div className="mt-1 text-sm font-medium">{commission.profile}</div>
+                <div className="text-xs font-semibold text-[#425247]">Door Style</div>
+                <div className="mt-1 text-sm font-semibold text-[#121C16]">{commission.profile}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D]">
-                  Hardware System
-                </div>
-                <div className="mt-1 text-sm font-medium">{commission.hardware}</div>
+                <div className="text-xs font-semibold text-[#425247]">Hardware</div>
+                <div className="mt-1 text-sm font-semibold text-[#121C16]">{commission.hardware}</div>
               </div>
               <div>
-                <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D]">
-                  Elevation Scale
-                </div>
-                <div className="mt-1 text-sm font-medium">{commission.dimensions}</div>
+                <div className="text-xs font-semibold text-[#425247]">Size</div>
+                <div className="mt-1 text-sm font-semibold text-[#121C16]">{commission.dimensions}</div>
               </div>
 
               <div className="pt-4">
                 <Link
                   href="/#inquire"
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 text-xs font-medium tracking-[0.12em] uppercase bg-[#141311] text-[#F5F2EC] hover:bg-[#8E653E] transition-colors"
+                  className="w-full inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold bg-[#121C16] text-white rounded-sm hover:bg-[#5C7A52] transition-colors"
                 >
-                  Inquire About Similar Millwork
+                  Get a Quote Like This
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-12 flex items-center justify-between gap-6">
-          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#6B655D]">
-            Next Commission
+        <div className="pt-10 flex items-center justify-between gap-6">
+          <span className="text-xs font-semibold uppercase tracking-[0.06em] text-[#425247]">
+            Next Project
           </span>
           <Link
             href={`/work/${nextCommission.slug}`}
-            className="inline-flex items-center gap-3 font-serif text-2xl md:text-4xl text-[#141311] hover:text-[#8E653E] transition-colors"
+            className="inline-flex items-center gap-3 text-2xl md:text-4xl font-semibold text-[#121C16] hover:text-[#5C7A52] transition-colors"
           >
             <span>{nextCommission.title}</span>
             <ArrowRight className="w-5 h-5" />

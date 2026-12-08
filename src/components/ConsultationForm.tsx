@@ -6,17 +6,17 @@ import { Check } from "lucide-react";
 
 const SCOPES = [
   "Custom Kitchen",
-  "Kitchen + Pantry & Mudroom",
-  "Architectural Built-Ins",
-  "Vanities & Wardrobes",
-  "Full Residence Millwork",
+  "Kitchen & Pantry",
+  "Living Room Built-Ins",
+  "Bathroom Vanity",
+  "Closets & Mudroom",
 ];
 
 const MOODS = [
-  "Rift White Oak",
-  "Black Walnut",
-  "2K Matte Lacquer",
-  "Mixed Timber & Stone",
+  "White Oak",
+  "Dark Walnut",
+  "Pistachio / Green Paint",
+  "Not Sure Yet",
 ];
 
 export function ConsultationForm() {
@@ -35,29 +35,22 @@ export function ConsultationForm() {
   };
 
   return (
-    <div className="bg-[#FAF8F4] hairline-all p-7 md:p-11">
+    <div className="bg-white rounded-sm border border-[#121C16]/20 shadow-sm p-7 md:p-10">
       {submitted ? (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           className="py-10"
         >
-          <div className="w-10 h-10 rounded-full bg-[#39453B] text-[#F5F2EC] flex items-center justify-center mb-6">
+          <div className="w-11 h-11 rounded-full bg-[#5C7A52] text-white flex items-center justify-center mb-5">
             <Check className="w-5 h-5" />
           </div>
-          <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E653E]">
-            Inquiry Logged · Preview Mode
-          </span>
-          <h3 className="mt-3 font-serif text-3xl text-[#141311]">
-            Thank you, {name}.
+          <h3 className="text-3xl font-semibold text-[#121C16]">
+            Thanks, {name}!
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-[#534E47] max-w-md">
-            On your live production site, this architectural brief for{" "}
-            <strong className="font-medium text-[#141311]">{scope}</strong> ({mood}) in{" "}
-            <strong className="font-medium text-[#141311]">
-              {neighborhood || "Calgary, AB"}
-            </strong>{" "}
-            routes directly to your studio inbox or CRM.
+          <p className="mt-3 text-base leading-relaxed text-[#2D3B32] max-w-md">
+            We got your note for <strong className="font-semibold">{scope}</strong> ({mood}) in{" "}
+            <strong className="font-semibold">{neighborhood || "Calgary"}</strong>. Our team will email you back within one business day.
           </p>
           <button
             type="button"
@@ -68,16 +61,16 @@ export function ConsultationForm() {
               setNeighborhood("");
               setNotes("");
             }}
-            className="mt-8 font-mono text-xs tracking-[0.14em] uppercase text-[#141311] underline underline-offset-4 hover:text-[#8E653E]"
+            className="mt-7 px-5 py-2.5 text-xs font-semibold bg-[#121C16] text-white rounded-sm hover:bg-[#5C7A52] transition-colors"
           >
-            Submit Another Brief
+            Send Another Message
           </button>
         </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-7">
           <div>
-            <span className="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6B655D] mb-3">
-              01 · Project Scope
+            <span className="block text-sm font-semibold text-[#121C16] mb-3">
+              1. What do you need?
             </span>
             <div className="flex flex-wrap gap-2">
               {SCOPES.map((item) => {
@@ -87,10 +80,10 @@ export function ConsultationForm() {
                     key={item}
                     type="button"
                     onClick={() => setScope(item)}
-                    className={`px-3.5 py-2 text-xs transition-colors ${
+                    className={`px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors ${
                       active
-                        ? "bg-[#141311] text-[#F5F2EC]"
-                        : "bg-transparent text-[#534E47] hairline-all hover:border-[#141311]"
+                        ? "bg-[#121C16] text-white"
+                        : "bg-[#F3F6F0] text-[#121C16] border border-[#121C16]/25 hover:border-[#121C16]"
                     }`}
                   >
                     {item}
@@ -101,8 +94,8 @@ export function ConsultationForm() {
           </div>
 
           <div>
-            <span className="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#6B655D] mb-3">
-              02 · Timber Direction
+            <span className="block text-sm font-semibold text-[#121C16] mb-3">
+              2. What wood or colour do you like?
             </span>
             <div className="flex flex-wrap gap-2">
               {MOODS.map((item) => {
@@ -112,10 +105,10 @@ export function ConsultationForm() {
                     key={item}
                     type="button"
                     onClick={() => setMood(item)}
-                    className={`px-3.5 py-2 text-xs transition-colors ${
+                    className={`px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors ${
                       active
-                        ? "bg-[#8E653E] text-[#F5F2EC]"
-                        : "bg-transparent text-[#534E47] hairline-all hover:border-[#141311]"
+                        ? "bg-[#5C7A52] text-white"
+                        : "bg-[#F3F6F0] text-[#121C16] border border-[#121C16]/25 hover:border-[#5C7A52]"
                     }`}
                   >
                     {item}
@@ -125,11 +118,11 @@ export function ConsultationForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
             <div>
               <label
                 htmlFor="nl-name"
-                className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D] mb-2"
+                className="block text-sm font-semibold text-[#121C16] mb-2"
               >
                 Your Name *
               </label>
@@ -140,14 +133,14 @@ export function ConsultationForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jordan Taylor"
-                className="w-full bg-transparent pb-2.5 text-sm text-[#141311] placeholder:text-[#A0998E] border-b border-[#141311]/20 focus:border-[#141311] focus:outline-none transition-colors"
+                className="w-full bg-[#F7F9F5] px-4 py-3 text-sm font-medium text-[#121C16] placeholder:text-[#5B6B60] border border-[#121C16]/30 rounded-sm focus:bg-white focus:border-[#5C7A52] focus:outline-none focus:ring-2 focus:ring-[#5C7A52]/20 transition-all"
               />
             </div>
 
             <div>
               <label
                 htmlFor="nl-email"
-                className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D] mb-2"
+                className="block text-sm font-semibold text-[#121C16] mb-2"
               >
                 Email Address *
               </label>
@@ -158,16 +151,16 @@ export function ConsultationForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-transparent pb-2.5 text-sm text-[#141311] placeholder:text-[#A0998E] border-b border-[#141311]/20 focus:border-[#141311] focus:outline-none transition-colors"
+                className="w-full bg-[#F7F9F5] px-4 py-3 text-sm font-medium text-[#121C16] placeholder:text-[#5B6B60] border border-[#121C16]/30 rounded-sm focus:bg-white focus:border-[#5C7A52] focus:outline-none focus:ring-2 focus:ring-[#5C7A52]/20 transition-all"
               />
             </div>
 
             <div className="sm:col-span-2">
               <label
                 htmlFor="nl-area"
-                className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D] mb-2"
+                className="block text-sm font-semibold text-[#121C16] mb-2"
               >
-                Calgary Neighbourhood / Foothills Area
+                Where in Calgary do you live?
               </label>
               <input
                 id="nl-area"
@@ -175,37 +168,37 @@ export function ConsultationForm() {
                 value={neighborhood}
                 onChange={(e) => setNeighborhood(e.target.value)}
                 placeholder="e.g. Elbow Park, Altadore, Springbank"
-                className="w-full bg-transparent pb-2.5 text-sm text-[#141311] placeholder:text-[#A0998E] border-b border-[#141311]/20 focus:border-[#141311] focus:outline-none transition-colors"
+                className="w-full bg-[#F7F9F5] px-4 py-3 text-sm font-medium text-[#121C16] placeholder:text-[#5B6B60] border border-[#121C16]/30 rounded-sm focus:bg-white focus:border-[#5C7A52] focus:outline-none focus:ring-2 focus:ring-[#5C7A52]/20 transition-all"
               />
             </div>
 
             <div className="sm:col-span-2">
               <label
                 htmlFor="nl-notes"
-                className="block font-mono text-[10px] tracking-[0.16em] uppercase text-[#6B655D] mb-2"
+                className="block text-sm font-semibold text-[#121C16] mb-2"
               >
-                Brief Project Notes
+                Tell us a bit about your project
               </label>
               <textarea
                 id="nl-notes"
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Approximate dimensions, target move-in season, or builder/architect details..."
-                className="w-full bg-transparent pb-2.5 text-sm text-[#141311] placeholder:text-[#A0998E] border-b border-[#141311]/20 focus:border-[#141311] focus:outline-none transition-colors resize-none"
+                placeholder="Share your room size, when you want to start, or any ideas you have..."
+                className="w-full bg-[#F7F9F5] px-4 py-3 text-sm font-medium text-[#121C16] placeholder:text-[#5B6B60] border border-[#121C16]/30 rounded-sm focus:bg-white focus:border-[#5C7A52] focus:outline-none focus:ring-2 focus:ring-[#5C7A52]/20 transition-all resize-none"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <span className="font-mono text-[10px] tracking-[0.1em] text-[#6B655D]">
-              NEXT.JS INTERACTIVE BRIEF · NO DATA SENT
+            <span className="text-xs font-medium text-[#425247]">
+              Free quote · No pressure
             </span>
             <button
               type="submit"
-              className="px-7 py-3.5 text-xs font-medium tracking-[0.12em] uppercase bg-[#141311] text-[#F5F2EC] hover:bg-[#8E653E] transition-colors duration-300"
+              className="px-7 py-3.5 text-xs font-semibold tracking-[0.04em] bg-[#121C16] text-white rounded-sm hover:bg-[#5C7A52] transition-colors duration-300"
             >
-              Request Site Measure
+              Send My Request
             </button>
           </div>
         </form>

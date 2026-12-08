@@ -7,15 +7,15 @@ import { FadeRise } from "./MotionPrimitives";
 
 export function AboutStudio() {
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#F5F2EC] hairline-b">
+    <section id="about" className="py-20 md:py-28 bg-[#F3F6F0] hairline-b">
       <div className="max-w-[1380px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Visual-First 3-Image Architectural Mosaic */}
+          {/* 3-Image Woodshop & Kitchen Collage */}
           <FadeRise className="lg:col-span-7 grid grid-cols-12 gap-4 items-stretch">
-            <div className="col-span-7 relative min-h-[340px] md:min-h-[460px] overflow-hidden hairline-all bg-[#EAE4D8]">
+            <div className="col-span-7 relative min-h-[340px] md:min-h-[460px] overflow-hidden rounded-sm hairline-all bg-[#E6EDE0]">
               <Image
                 src="/images/kitchen-jeremy.jpg"
-                alt="Timber-framed Calgary kitchen and custom birch island"
+                alt="Custom birch kitchen and wood dining table"
                 fill
                 sizes="(max-width: 1024px) 60vw, 38vw"
                 className="object-cover"
@@ -23,19 +23,19 @@ export function AboutStudio() {
             </div>
 
             <div className="col-span-5 grid grid-rows-2 gap-4">
-              <div className="relative min-h-[160px] overflow-hidden hairline-all bg-[#EAE4D8]">
+              <div className="relative min-h-[160px] overflow-hidden rounded-sm hairline-all bg-[#E6EDE0]">
                 <Image
                   src="/images/kitchen-modern-wood.jpg"
-                  alt="Vertical white oak slat wall and solid timber millwork"
+                  alt="Custom wood slat wall and solid counter"
                   fill
                   sizes="(max-width: 1024px) 40vw, 24vw"
                   className="object-cover"
                 />
               </div>
-              <div className="relative min-h-[160px] overflow-hidden hairline-all bg-[#EAE4D8]">
+              <div className="relative min-h-[160px] overflow-hidden rounded-sm hairline-all bg-[#E6EDE0]">
                 <Image
                   src="/images/workshop-plane.jpg"
-                  alt="Traditional wooden rabbet plane from the joinery studio"
+                  alt="Hand wood plane from our Calgary shop"
                   fill
                   sizes="(max-width: 1024px) 40vw, 24vw"
                   className="object-cover"
@@ -44,35 +44,35 @@ export function AboutStudio() {
             </div>
           </FadeRise>
 
-          {/* Concise Minimal Copy + Visual Stat Strip */}
+          {/* Simple, Easy-to-Read Copy */}
           <FadeRise delay={0.08} className="lg:col-span-5">
-            <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E653E]">
-              About Northline Joinery
+            <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#5C7A52]">
+              About Us
             </span>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl font-medium tracking-[-0.02em] leading-[1.06] text-[#141311]">
-              Crafted in Calgary. Built for architecture.
+            <h2 className="mt-3 text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] text-[#121C16]">
+              Your local Calgary woodshop.
             </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-[#534E47]">
-              Every kitchen island, pantry, and mudroom locker is milled, spray-finished, and pre-fitted inside our Southeast Calgary shop.
+            <p className="mt-5 text-[16px] leading-relaxed text-[#425247]">
+              We build every kitchen, cabinet, and closet right here in Calgary. No cheap flat-pack boxes. Just solid wood, clean doors, and honest work from our team to your home.
             </p>
 
             <div className="mt-8 pt-7 hairline-t grid grid-cols-3 gap-4">
               <div>
-                <div className="font-serif text-3xl text-[#141311]">100%</div>
-                <div className="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6B655D]">
-                  In-House Build
+                <div className="text-3xl font-semibold text-[#121C16]">100%</div>
+                <div className="mt-1 text-xs font-medium text-[#425247]">
+                  Built in Calgary
                 </div>
               </div>
               <div>
-                <div className="font-serif text-3xl text-[#141311]">0.5 mm</div>
-                <div className="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6B655D]">
-                  Tolerance
+                <div className="text-3xl font-semibold text-[#121C16]">Real</div>
+                <div className="mt-1 text-xs font-medium text-[#425247]">
+                  Solid Wood
                 </div>
               </div>
               <div>
-                <div className="font-serif text-3xl text-[#141311]">10 wk</div>
-                <div className="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6B655D]">
-                  Turnaround
+                <div className="text-3xl font-semibold text-[#121C16]">10 wk</div>
+                <div className="mt-1 text-xs font-medium text-[#425247]">
+                  Build Time
                 </div>
               </div>
             </div>
@@ -80,9 +80,9 @@ export function AboutStudio() {
             <div className="mt-8">
               <Link
                 href="#inquire"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#141311] text-[#FAF8F4] font-mono text-[11px] tracking-[0.14em] uppercase hover:bg-[#8E653E] transition-colors duration-300"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#121C16] text-white text-xs font-semibold tracking-[0.04em] rounded-sm hover:bg-[#5C7A52] transition-colors duration-300"
               >
-                Visit SE Calgary Shop
+                Visit Our Shop
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>

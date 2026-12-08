@@ -1,37 +1,22 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Manrope, Newsreader } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { ScrollProgressRule } from "@/components/MotionPrimitives";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const manrope = Manrope({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-instrument",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Northline Joinery — Custom Kitchens & Architectural Millwork | Calgary, AB",
+  title: "Northline Joinery — Custom Kitchens & Cabinets in Calgary, AB",
   description:
-    "Architectural kitchens, bespoke cabinetry, and climate-stabilized millwork designed and milled in Calgary, Alberta.",
+    "We design, build, and install custom kitchens, cabinets, and wood storage for homes across Calgary, Alberta.",
 };
 
 export default function RootLayout({
@@ -40,11 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
-    >
-      <body className="bg-[#F5F2EC] text-[#141311] antialiased">
+    <html lang="en" className={instrumentSans.variable}>
+      <body className="bg-[#F3F6F0] text-[#121C16] antialiased">
         <SmoothScrollProvider>
           <ScrollProgressRule />
           <Navbar />

@@ -69,20 +69,20 @@ export function HorizontalGallery() {
       <section
         ref={sectionRef}
         id="work"
-        className="relative h-[100svh] w-full bg-[#F5F2EC] text-[#141311] overflow-hidden flex flex-col justify-between py-20 md:py-24"
-        aria-label="Horizontal Commissions Gallery"
+        className="relative h-[100svh] w-full bg-[#E6EDE0] text-[#121C16] overflow-hidden flex flex-col justify-between py-20 md:py-24"
+        aria-label="Our Work"
       >
         <div className="max-w-[1380px] w-full mx-auto px-6 md:px-10 flex items-baseline justify-between gap-6">
           <div>
-            <span className="font-mono text-[10px] md:text-[11px] tracking-[0.22em] uppercase text-[#8E653E]">
-              Selected Calgary Commissions
+            <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#5C7A52]">
+              Recent Calgary Projects
             </span>
-            <h2 className="mt-1.5 font-serif text-3xl md:text-5xl font-medium tracking-[-0.02em]">
-              The Exhibition
+            <h2 className="mt-1.5 text-3xl md:text-5xl font-semibold tracking-[-0.025em]">
+              Our Work
             </h2>
           </div>
 
-          <div className="font-mono text-xs tracking-[0.18em] text-[#6B655D] tabular-nums">
+          <div className="text-sm font-semibold text-[#425247] tabular-nums">
             {String(activeSlide).padStart(2, "0")} / {String(COMMISSIONS.length).padStart(2, "0")}
           </div>
         </div>
@@ -98,7 +98,8 @@ export function HorizontalGallery() {
                 onClick={() => setSelected(item)}
                 className="group cursor-pointer shrink-0 w-[82vw] sm:w-[62vw] md:w-[44vw] lg:w-[36vw] flex flex-col"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden hairline-all bg-[#EAE4D8]">
+                {/* Clean Photo — Top-Left Badge Removed */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm hairline-all bg-white">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -106,20 +107,17 @@ export function HorizontalGallery() {
                     sizes="(max-width: 768px) 82vw, 38vw"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
-                  <div className="absolute top-3.5 left-3.5 px-2.5 py-1 bg-[#FAF8F4]/92 font-mono text-[10px] tracking-[0.16em] uppercase text-[#141311]">
-                    {item.index} · {item.neighborhood}
-                  </div>
-                  <div className="absolute bottom-3.5 right-3.5 w-9 h-9 bg-[#141311] text-[#FAF8F4] flex items-center justify-center opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <div className="absolute bottom-3.5 right-3.5 w-9 h-9 bg-[#121C16] text-white rounded-sm flex items-center justify-center opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
 
                 <div className="pt-4 flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-2xl md:text-[28px] font-medium tracking-[-0.01em] text-[#141311] group-hover:text-[#8E653E] transition-colors">
+                  <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.015em] text-[#121C16] group-hover:text-[#5C7A52] transition-colors">
                     {item.title}
                   </h3>
-                  <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#6B655D] shrink-0">
-                    {item.category}
+                  <span className="text-xs font-medium text-[#425247] shrink-0">
+                    {item.neighborhood}
                   </span>
                 </div>
               </article>
@@ -128,11 +126,11 @@ export function HorizontalGallery() {
         </div>
 
         <div className="max-w-[1380px] w-full mx-auto px-6 md:px-10">
-          <div className="w-full h-[1px] bg-[#141311]/15 overflow-hidden">
+          <div className="w-full h-[2px] bg-[#121C16]/12 overflow-hidden">
             <div
               ref={progressRef}
               style={{ transform: "scaleX(0)" }}
-              className="w-full h-full bg-[#8E653E] origin-left"
+              className="w-full h-full bg-[#5C7A52] origin-left"
             />
           </div>
         </div>

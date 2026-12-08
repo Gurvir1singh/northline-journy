@@ -7,63 +7,48 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { TimberExplorer } from "@/components/TimberExplorer";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { JournalSection } from "@/components/JournalSection";
 import { ConsultationForm } from "@/components/ConsultationForm";
-import { FadeRise, MaskedLineReveal } from "@/components/MotionPrimitives";
+import { FadeRise } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
   return (
     <>
-      {/* 01 · Spatial Architectural Hero */}
       <HeroStage />
 
-      {/* 02 · Four Precision Pillars */}
       <ValuePillars />
 
-      {/* 03 · About Northline Joinery */}
       <AboutStudio />
 
-      {/* 04 · GSAP-Pinned 3-Chapter Craft Story */}
       <PinnedStory />
 
-      {/* 05 · GSAP-Pinned Horizontal Exhibition Gallery */}
       <HorizontalGallery />
 
-      {/* 06 · Full Calgary Millwork Services Grid */}
       <ServicesSection />
 
-      {/* 07 · Four-Step Studio Process */}
       <ProcessSection />
 
-      {/* 08 · Interactive Timber & Alberta Climate Studio */}
       <TimberExplorer />
 
-      {/* 09 · Client & Builder Testimonials */}
       <TestimonialsSection />
 
-      {/* 10 · Calgary Shop Journal & Guides */}
-      <JournalSection />
-
-      {/* 11 · Consultation Brief */}
-      <section id="inquire" className="py-24 md:py-32 bg-[#F5F2EC]">
+      {/* Contact / Free Quote Section */}
+      <section id="inquire" className="py-20 md:py-28 bg-[#F3F6F0]">
         <div className="max-w-[1380px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <FadeRise className="lg:col-span-5">
-              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8E653E]">
+              <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#5C7A52]">
                 Get In Touch
               </span>
-              <h2 className="mt-4 font-serif text-4xl md:text-6xl font-medium tracking-[-0.02em] leading-[1.03] text-[#141311]">
-                <MaskedLineReveal>
-                  Start your <em className="italic text-[#8E653E]">Calgary</em> transformation.
-                </MaskedLineReveal>
+              <h2 className="mt-3 text-4xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.06] text-[#121C16]">
+                Let’s talk about your new kitchen.
               </h2>
-              <p className="mt-6 text-[16px] leading-relaxed text-[#534E47] max-w-sm">
-                One studio team from laser scan to final scribe. Share your architectural brief or renovation timeline below.
+              <p className="mt-5 text-[16px] leading-relaxed text-[#425247] max-w-sm">
+                Tell us what you want to build. We’ll reply within one day to set up a free home visit and quote.
               </p>
 
-              <div className="mt-10 pt-8 hairline-t space-y-4 font-mono text-xs tracking-[0.06em] text-[#534E47]">
-                <div>CALGARY, ALBERTA</div>
-                <div>(403) 555-0194 · HELLO@NORTHLINEJOINERY.CA</div>
+              <div className="mt-10 pt-8 hairline-t space-y-3 text-sm font-medium text-[#121C16]">
+                <div>Calgary, Alberta</div>
+                <div>(403) 555-0194 · hello@northlinejoinery.ca</div>
               </div>
             </FadeRise>
 
